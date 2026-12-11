@@ -110,6 +110,14 @@
       "dest": "/ndis-service-agreement.html"
     },
     {
+      "src": "/finance-automation",
+      "dest": "/finance-automation.html"
+    },
+    {
+      "src": "/privacy",
+      "dest": "/privacy.html"
+    },
+    {
       "handle": "filesystem"
     },
     {
@@ -136,6 +144,10 @@
     },
     {
       "src": "*.xml",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "*.css",
       "use": "@vercel/static"
     }
   ],
@@ -173,6 +185,15 @@
         {
           "key": "Content-Type",
           "value": "text/plain; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.css",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/css; charset=utf-8"
         }
       ]
     }
