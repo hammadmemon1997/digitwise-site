@@ -242,6 +242,32 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .footer-bottom { flex-direction: column; gap: 12px; }
   }
 </style>
+<style id="dw-cta-css">
+.dw-cta{background:linear-gradient(135deg,#0F1E2E 0%,#1F3651 100%);color:#fff;padding:60px 20px;text-align:center;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;border-top:1px solid rgba(201,168,76,.25)}
+.dw-cta-in{max-width:720px;margin:0 auto}
+.dw-cta-eyebrow{color:#E0C77A;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin:0 0 10px}
+.dw-cta h2{font-family:'Fraunces','Playfair Display',Georgia,serif;font-size:clamp(26px,3.2vw,38px);line-height:1.15;margin:0 0 12px;color:#fff;font-weight:600;letter-spacing:-.01em}
+.dw-cta p{color:#C9D3E0;font-size:16px;line-height:1.6;margin:0 auto 24px;max-width:600px}
+.dw-cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.dw-btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;line-height:1.2;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
+.dw-btn-gold{background:#C9A84C;color:#0F1E2E}
+.dw-btn-gold:hover{background:#E0C77A;color:#0F1E2E}
+.dw-btn-line{color:#fff;border-color:rgba(255,255,255,.4)}
+.dw-btn-line:hover{border-color:#fff;color:#fff}
+.dw-cta-small{display:block;margin-top:18px;color:#8A9AB5;font-size:14px}
+.dw-cta-small a{color:#E0C77A}
+.dw-bar{position:fixed;left:0;right:0;bottom:0;z-index:900;display:none;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(15,30,46,.97);border-top:1px solid rgba(201,168,76,.35);font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;box-shadow:0 -6px 24px rgba(0,0,0,.18)}
+.dw-bar a{flex:1;text-align:center;padding:12px 10px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;line-height:1.2}
+.dw-bar .dw-bar-main{flex:2;background:#C9A84C;color:#0F1E2E}
+.dw-bar .dw-bar-call{color:#fff;border:1px solid rgba(255,255,255,.4)}
+.dw-pill{position:fixed;right:24px;bottom:24px;z-index:900;display:none;align-items:center;gap:8px;padding:14px 22px;border-radius:999px;background:#C9A84C;color:#0F1E2E;font-weight:700;font-size:15px;text-decoration:none;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;box-shadow:0 10px 30px rgba(15,30,46,.3);opacity:0;transform:translateY(12px);transition:opacity .3s,transform .3s;pointer-events:none}
+.dw-pill:hover{background:#E0C77A;color:#0F1E2E}
+.dw-pill.dw-show{opacity:1;transform:none;pointer-events:auto}
+@media (max-width:760px){.dw-bar{display:flex}body{padding-bottom:76px}}
+@media (min-width:761px){.dw-pill{display:inline-flex}}
+@media (prefers-reduced-motion:reduce){.dw-pill{transition:none}}
+@media print{.dw-bar,.dw-pill,.dw-cta{display:none!important}}
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -435,6 +461,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <!-- FOOTER -->
+<!-- dw-cta:start -->
+<section class="dw-cta" aria-label="Free AI check">
+  <div class="dw-cta-in">
+    <p class="dw-cta-eyebrow">✦ Free AI check</p>
+    <h2>Find out what AI could take off your plate</h2>
+    <p>In a free 30-minute call we look at your bills, invoicing and reporting, and show you which jobs AI and automation can handle for you. No cost and no obligation.</p>
+    <div class="dw-cta-btns">
+      <a href="https://calendly.com/hamey-digitwiseconsulting/30min" class="dw-btn dw-btn-gold" data-dw="band">Book a free AI check</a>
+      <a href="/ai#ai-savings" class="dw-btn dw-btn-line" data-dw="band-calc">Work out your AI savings</a>
+    </div>
+    <span class="dw-cta-small">Or call Hamey on <a href="tel:+61494878771">0494 878 771</a></span>
+  </div>
+</section>
+<!-- dw-cta:end -->
 <footer>
   <div class="footer-inner">
     <div class="footer-top">
@@ -476,5 +516,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </script>
 <!-- Vercel Speed Insights -->
 <script defer src="/speed-insights-bundle.js"></script>
+<!-- dw-bar:start -->
+<div class="dw-bar" role="region" aria-label="Book a free AI check">
+  <a href="https://calendly.com/hamey-digitwiseconsulting/30min" class="dw-bar-main" data-dw="bar">✦ Book a free AI check</a>
+  <a href="tel:+61494878771" class="dw-bar-call" data-dw="bar-call">Call</a>
+</div>
+<a href="https://calendly.com/hamey-digitwiseconsulting/30min" class="dw-pill" data-dw="pill" aria-label="Book a free AI check">✦ Book a free AI check</a>
+<script>
+(function(){
+  var pill=document.querySelector('.dw-pill');
+  function onScroll(){ if(pill) pill.classList.toggle('dw-show', window.scrollY>600); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  if (document.querySelector('script[src="/site.js"]')) return;
+  window.dataLayer=window.dataLayer||[];
+  document.addEventListener('click', function(e){
+    var a=e.target.closest?e.target.closest('a[href]'):null; if(!a) return;
+    var h=a.getAttribute('href')||'', w={page_path:location.pathname, link_text:(a.textContent||'').trim().slice(0,60)};
+    if(h.indexOf('calendly.com')!==-1) dataLayer.push(Object.assign({event:'calendly_click'},w));
+    else if(h.indexOf('tel:')===0) dataLayer.push(Object.assign({event:'phone_click'},w));
+    else if(h.indexOf('mailto:')===0) dataLayer.push(Object.assign({event:'email_click'},w));
+  });
+})();
+</script>
+<!-- dw-bar:end -->
 </body>
 </html>

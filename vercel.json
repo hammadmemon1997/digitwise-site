@@ -130,6 +130,10 @@
       "dest": "/wyndham.html"
     },
     {
+      "src": "/melbourne",
+      "dest": "/melbourne.html"
+    },
+    {
       "handle": "filesystem"
     },
     {
