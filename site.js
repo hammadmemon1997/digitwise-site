@@ -25,6 +25,50 @@
     });
   });
 
+  // Header shadow and reading progress while scrolling
+  var header = document.querySelector('.site-header');
+  var bar = document.createElement('div');
+  bar.className = 'scroll-progress'; bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+  var ticking = false;
+  var onScroll = function () {
+    ticking = false;
+    var y = window.scrollY || window.pageYOffset;
+    if (header) header.classList.toggle('scrolled', y > 8);
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, y / h) : 0) + ')';
+  };
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+
+  // Mark the menu link for the page you're on
+  var here = location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+  document.querySelectorAll('.nav-links a, .mobile-menu a').forEach(function (a) {
+    var p = (a.getAttribute('href') || '').split('#')[0].replace(/\/$/, '');
+    if (p && p !== '/' && p === here) a.setAttribute('aria-current', 'page');
+  });
+
+  // Close the mobile menu with Escape or a tap outside it
+  if (toggle && menu) {
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !menu.hasAttribute('hidden')) { menu.setAttribute('hidden', ''); toggle.setAttribute('aria-expanded', 'false'); toggle.focus(); }
+    });
+    document.addEventListener('click', function (e) {
+      if (!menu.hasAttribute('hidden') && !menu.contains(e.target) && !toggle.contains(e.target)) { menu.setAttribute('hidden', ''); toggle.setAttribute('aria-expanded', 'false'); }
+    });
+  }
+
+  // FAQs: opening one closes the others in the same list
+  document.querySelectorAll('.faq').forEach(function (list) {
+    list.addEventListener('toggle', function (e) {
+      if (!e.target.open) return;
+      list.querySelectorAll('details[open]').forEach(function (d) { if (d !== e.target) d.open = false; });
+    }, true);
+  });
+
+  // Fade section headings in as well as cards
+  document.querySelectorAll('.section-head, .prose h2').forEach(function (el) { if (!el.classList.contains('reveal') && el.getBoundingClientRect().top > window.innerHeight) el.classList.add('reveal'); });
+
   // Reveal on scroll
   var items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
