@@ -190,4 +190,29 @@
     });
     show('bill');
   }
+
+  // AI savings calculator
+  var rows = document.getElementById('calc-rows');
+  if (rows) {
+    var num = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n : 0; };
+    var fmt = function (n) { return Math.round(n).toLocaleString('en-AU'); };
+    var calc = function () {
+      var week = 0, parts = [];
+      rows.querySelectorAll('.calc-row[data-save]').forEach(function (r) {
+        var hrs = num(r.querySelector('input').value), save = parseFloat(r.getAttribute('data-save'));
+        week += hrs * save;
+        if (hrs > 0) parts.push(r.querySelector('span').textContent + ': ' + hrs + ' hrs/wk');
+      });
+      var rate = num(document.getElementById('calc-rate').value);
+      var year = week * 48;
+      document.getElementById('calc-week').textContent = (Math.round(week * 10) / 10).toLocaleString('en-AU');
+      document.getElementById('calc-year').textContent = fmt(year);
+      document.getElementById('calc-value').textContent = '$' + fmt(year * rate);
+      document.querySelectorAll('.js-calc-summary').forEach(function (f) {
+        f.value = 'About ' + (Math.round(week * 10) / 10) + ' hrs/wk, ' + fmt(year) + ' hrs/yr, $' + fmt(year * rate) + ' at $' + rate + '/hr. ' + parts.join('; ');
+      });
+    };
+    rows.addEventListener('input', calc);
+    calc();
+  }
 })();

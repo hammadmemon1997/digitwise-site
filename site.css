@@ -338,3 +338,51 @@ h1 em, h2 em { font-style: italic; font-weight: 500; color: var(--gold-deep); }
   .flow-live .flow-list li, .ai-result { animation: none; opacity: 1; transform: none; }
   .dot.ai { animation: none; }
 }
+
+/* AI-led additions */
+.nav-links a.nav-ai { color: var(--gold); font-weight: 600; }
+.hero-points a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+.card-link { color: var(--gold-deep); font-weight: 600; text-decoration: none; }
+.card-link:hover { text-decoration: underline; }
+.ai-cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.page-hero .hero-actions { margin-top: 26px; }
+.ai-hero { background: radial-gradient(900px 400px at 90% -20%, rgba(201,168,76,.2), transparent 60%), radial-gradient(700px 360px at 0% 120%, rgba(63,184,164,.16), transparent 60%), var(--ink); }
+.ai-uses .card ul { list-style: none; display: grid; gap: 8px; margin-top: 10px; }
+.ai-uses .card li { padding-left: 18px; position: relative; color: var(--muted); font-size: .95rem; }
+.ai-uses .card li::before { content: "✦"; position: absolute; left: 0; color: var(--gold-deep); font-size: .75rem; top: 3px; }
+.card-ai-cta { background: var(--ink); border-color: var(--ink); }
+.card-ai-cta h3 { color: #fff; } .card-ai-cta p { color: rgba(255,255,255,.75); } .card-ai-cta .card-link { color: var(--gold); }
+.ai-steps { max-width: 820px; margin: 36px auto 0; }
+.ai-safe { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.ai-safe-list { list-style: none; display: grid; gap: 12px; }
+.ai-safe-list li { background: var(--cream); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; color: #33414F; }
+.ai-safe-list strong { color: var(--ink); }
+.tool-chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 28px; max-width: 860px; margin-left: auto; margin-right: auto; }
+.tool-chips span { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-weight: 600; color: var(--ink); font-size: .92rem; }
+.faq-wrap { max-width: 820px; }
+
+/* AI savings calculator */
+.calc { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; max-width: 1080px; margin: 36px auto 0; align-items: start; }
+.calc-rows { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 10px 20px; }
+.calc-row { display: grid; grid-template-columns: 1fr auto 78px 44px; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: .95rem; color: var(--ink); }
+.calc-row:last-child { border-bottom: 0; }
+.calc-row em { font-style: normal; font-size: .78rem; font-weight: 600; color: var(--gold-deep); background: rgba(201,168,76,.14); border-radius: 999px; padding: 2px 8px; }
+.calc-row em:empty { display: none; }
+.calc-rate { grid-template-columns: 1fr 78px 44px; font-weight: 600; }
+.calc-row input { width: 78px; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 10px; font: inherit; text-align: right; }
+.calc-row input:focus { outline: none; border-color: var(--gold); }
+.calc-row small { color: var(--muted); font-size: .78rem; }
+.calc-out { background: var(--ink); color: #fff; border-radius: 20px; padding: 24px; }
+.calc-out .ai-label { color: var(--gold); }
+.calc-big span { font-family: var(--serif); font-size: 3.4rem; font-weight: 600; line-height: 1; color: var(--gold); }
+.calc-big small, .calc-pair small { display: block; color: rgba(255,255,255,.65); font-size: .85rem; margin-top: 4px; }
+.calc-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+.calc-pair div { background: rgba(255,255,255,.06); border-radius: 12px; padding: 12px 14px; }
+.calc-pair span { font-family: var(--serif); font-size: 1.6rem; font-weight: 600; }
+.calc-fine { font-size: .78rem; color: rgba(255,255,255,.55); margin-top: 12px; }
+.calc-capture { margin-top: 18px; box-shadow: none; padding: 22px; }
+.calc-capture h3 { margin-bottom: 6px; }
+.calc-capture p { color: var(--muted); font-size: .92rem; margin-bottom: 12px; }
+.calc-capture .fine { font-size: .8rem; margin-top: 10px; }
+@media (max-width: 900px) { .calc, .ai-safe { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .calc-row { grid-template-columns: 1fr 70px 40px; } .calc-row em { grid-column: 1; grid-row: 2; justify-self: start; } .calc-row input { width: 70px; } }

@@ -118,6 +118,10 @@
       "dest": "/privacy.html"
     },
     {
+      "src": "/ai",
+      "dest": "/ai.html"
+    },
+    {
       "src": "/restaurants",
       "dest": "/restaurants.html"
     },
