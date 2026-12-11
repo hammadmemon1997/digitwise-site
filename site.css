@@ -285,3 +285,9 @@ h1 em, h2 em { font-style: italic; font-weight: 500; color: var(--gold-deep); }
   .step { padding: 20px; gap: 16px; }
   .callout, .price-extra { padding: 22px; }
 }
+
+/* Self-check email capture */
+.prose .capture { margin: 28px 0 8px; border: 1px solid var(--line); box-shadow: 0 14px 34px rgba(15,30,46,.08); }
+.prose .capture h3 { margin-top: 0; }
+.prose .capture .fine { margin-top: 12px; font-size: .85rem; }
+.prose .capture .btn { color: var(--ink); }

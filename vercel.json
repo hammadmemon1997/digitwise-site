@@ -118,6 +118,14 @@
       "dest": "/privacy.html"
     },
     {
+      "src": "/restaurants",
+      "dest": "/restaurants.html"
+    },
+    {
+      "src": "/wyndham",
+      "dest": "/wyndham.html"
+    },
+    {
       "handle": "filesystem"
     },
     {

@@ -136,6 +136,30 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <li><label><input type="checkbox"> Month-end reports come out of the system, not a spreadsheet</label></li>
   </ul>
   <p class="score" id="auto-score" aria-live="polite"></p>
+  <div class="capture form-card" id="check-capture">
+    <div class="form-content">
+      <h3>Get your automation plan by email</h3>
+      <p>Leave your details and we'll email your score with the three changes that would save you the most time. We reply within 48 hours.</p>
+      <form class="js-formspree" data-event="self_check_submit" action="https://formspree.io/f/xwvrnpew" method="POST">
+        <input type="hidden" name="_subject" value="Automation self-check from the Digitwise website">
+        <input type="hidden" name="source" value="Finance automation self-check">
+        <input type="hidden" name="score" class="js-score" value="">
+        <input type="hidden" name="gaps" class="js-gaps" value="">
+        <div class="form-row">
+          <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+          <label>Email<input type="email" name="email" autocomplete="email" required></label>
+        </div>
+        <label>Business name (optional)<input type="text" name="business" autocomplete="organization"></label>
+        <p class="form-error" hidden>Something went wrong. Please try again, or email hamey@digitwiseconsulting.com.au.</p>
+        <button type="submit" class="btn btn-gold btn-block">Email me my plan</button>
+        <p class="fine">We only use your details to reply to you. See our <a href="/privacy">privacy policy</a>.</p>
+      </form>
+    </div>
+    <div class="form-success" hidden>
+      <h3>Thanks, it's on its way</h3>
+      <p>We'll email your plan within 48 hours. If you'd rather talk it through, <a href="https://calendly.com/hamey-digitwiseconsulting/30min">book a free call</a>.</p>
+    </div>
+  </div>
 
   <h2>What about tax and BAS?</h2>
   <p>Automated, reconciled books make BAS and tax time far quicker, because the figures are already checked and every transaction has its document. At Digitwise, our partner, a registered tax agent, lodges BAS, GST and tax returns, and we make sure the books are ready for them.</p>
@@ -166,6 +190,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <li><a href="/#services">Accounting advisory</a></li>
         <li><a href="/#services">Bookkeeping</a></li>
         <li><a href="/#tax-partner">Tax &amp; BAS via partner</a></li>
+        <li><a href="/restaurants">Restaurants and cafes</a></li>
+        <li><a href="/wyndham">Wyndham businesses</a></li>
       </ul>
     </div>
     <div>
