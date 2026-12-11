@@ -124,7 +124,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <p class="hero-lead">We help Australian small businesses put AI and automation to work in their finance function, keep the books clean, and turn the numbers into advice you can act on.</p>
       <div class="hero-actions">
         <a href="https://calendly.com/hamey-digitwiseconsulting/30min" class="btn btn-gold">Book a free 30-min call</a>
-        <a href="/finance-automation" class="btn btn-ghost">How to automate your finances</a>
+        <a href="#ai-demo" class="btn btn-ghost">✦ See AI at work</a>
       </div>
       <ul class="hero-points">
         <li>Works with the software you already use</li>
@@ -134,7 +134,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </div>
 
     <div class="hero-visual" aria-label="Example of an automated finance workflow">
-      <div class="flow-card">
+      <div class="flow-card flow-live">
         <div class="flow-head">
           <span class="flow-title">Your week, automated</span>
           <span class="flow-tag">Example</span>
@@ -146,6 +146,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <li><span class="dot ai"></span><div><strong>AI review of the ledger</strong><small>Odd items flagged for a person to check</small></div></li>
           <li><span class="dot ok"></span><div><strong>Monthly report ready</strong><small>Cash, profit and what changed, in plain English</small></div></li>
         </ol>
+        <div class="ai-insight" aria-live="polite">
+          <span class="ai-badge">✦ AI</span>
+          <span class="ai-typed" data-text="Fuel spend is 18% above your 3-month average. Worth a look before the next payment run."></span>
+        </div>
         <div class="flow-foot">
           <span>Xero</span><span>MYOB</span><span>QuickBooks</span><span>Zoho</span>
         </div>
@@ -204,6 +208,43 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <h3>Tax &amp; BAS, through our partner</h3>
         <p>Your BAS, GST and tax returns are prepared from clean books and lodged by our partner, a registered tax agent. <a href="#tax-partner">How it works</a></p>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- AI DEMO -->
+<section class="section section-cream" id="ai-demo">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow">✦ See AI at work</p>
+      <h2>The admin you do by hand, <em>done in seconds.</em></h2>
+      <p class="lead">Pick a job and press Run. This is the kind of AI workflow we set up inside your own software, with a person approving anything before it's posted or sent.</p>
+    </div>
+
+    <div class="ai-demo reveal">
+      <div class="ai-tabs" role="tablist" aria-label="AI examples">
+        <button class="ai-tab active" role="tab" aria-selected="true" data-demo="bill">Read a supplier bill</button>
+        <button class="ai-tab" role="tab" aria-selected="false" data-demo="bank">Code a bank transaction</button>
+        <button class="ai-tab" role="tab" aria-selected="false" data-demo="chase">Chase an overdue invoice</button>
+        <button class="ai-tab" role="tab" aria-selected="false" data-demo="month">Explain my month</button>
+      </div>
+
+      <div class="ai-stage">
+        <div class="ai-input">
+          <p class="ai-label">What comes in</p>
+          <pre class="ai-doc" id="ai-doc"></pre>
+          <button class="btn btn-navy btn-block" id="ai-run" type="button">✦ Run AI</button>
+        </div>
+        <div class="ai-output">
+          <p class="ai-label">What AI does with it</p>
+          <div class="ai-log" id="ai-log" aria-live="polite"><p class="ai-idle">Press Run AI to see it work.</p></div>
+        </div>
+      </div>
+      <p class="ai-note">Example with made-up data. In your business it runs in tools like Xero, MYOB, QuickBooks, Zoho and Microsoft 365 or Google Workspace.</p>
+    </div>
+
+    <div class="center ai-cta">
+      <a href="https://calendly.com/hamey-digitwiseconsulting/30min" class="btn btn-gold">Find the AI wins in my business</a>
     </div>
   </div>
 </section>

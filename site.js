@@ -113,4 +113,81 @@
     check.addEventListener('change', update);
     update();
   }
+
+  // ---- AI touches ----
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var typeInto = function (el, text, speed, done) {
+    if (reduce) { el.textContent = text; if (done) done(); return; }
+    var i = 0; el.textContent = ''; el.classList.add('typing');
+    var t = setInterval(function () {
+      i += 1; el.textContent = text.slice(0, i);
+      if (i >= text.length) { clearInterval(t); el.classList.remove('typing'); if (done) done(); }
+    }, speed);
+  };
+
+  // Hero AI insight types itself out
+  var typed = document.querySelector('.ai-typed');
+  if (typed) setTimeout(function () { typeInto(typed, typed.getAttribute('data-text'), 28); }, reduce ? 0 : 1900);
+
+  // "See AI at work" demo (sample data only, runs in the browser)
+  var demos = {
+    bill: {
+      doc: 'From: accounts@westsidepackaging.example\nSubject: Tax invoice WP-20931\n\nWestside Packaging Supplies\nTax invoice WP-20931 · 2 Dec 2026\nDue: 16 Dec 2026\n\nTakeaway containers (x 2,000)   850.00\nPaper bags (x 1,500)            300.00\nSubtotal                      1,150.00\nGST                             115.00\nTotal                         1,265.00',
+      steps: ['Reading the PDF attached to the email', 'Matching the supplier to your contacts', 'Checking the GST adds up', 'Comparing prices with the last order'],
+      result: '<h4>Bill ready for approval</h4><table><tr><td>Supplier</td><td>Westside Packaging Supplies</td></tr><tr><td>Account</td><td>Packaging and consumables</td></tr><tr><td>Amount</td><td>$1,265.00 incl. $115.00 GST</td></tr><tr><td>Due</td><td>16 Dec 2026</td></tr></table><p>Paper bags cost 6% more than last order. Worth a check.</p><span class="ai-approve">Waiting for your approval</span>'
+    },
+    bank: {
+      doc: 'Bank feed · 9 Dec 2026\n\nSQ *METRO CLEANING CO   -214.50\nRef 77291 · Card ending 4410',
+      steps: ['Recognising the payee behind the card code', 'Looking at 11 earlier payments to the same payee', 'Working out the GST', 'Suggesting a rule for next time'],
+      result: '<h4>Transaction coded</h4><table><tr><td>Payee</td><td>Metro Cleaning Co</td></tr><tr><td>Account</td><td>Cleaning</td></tr><tr><td>GST</td><td>$19.50 (GST on expenses)</td></tr><tr><td>Matches past coding</td><td>11 of 11</td></tr></table><p>New rule suggested: code Metro Cleaning to Cleaning automatically.</p><span class="ai-approve">Waiting for your approval</span>'
+    },
+    chase: {
+      doc: 'Accounts receivable · 11 Dec 2026\n\nInvoice INV-1043\nCustomer: Harbour Fitness (contact: Sam)\nAmount: $2,420.00\nDue: 26 Nov 2026\nStatus: 15 days overdue\nPrevious reminders: none',
+      steps: ['Checking for a payment that has not been matched yet', 'Reading the customer\'s payment history', 'Picking a friendly first-reminder tone', 'Drafting the email with the payment link'],
+      result: '<h4>Draft reminder</h4><p>Hi Sam,\n\nA quick reminder that invoice INV-1043 for $2,420.00 was due on 26 November. You can pay online using the link on the invoice. If it\'s already on its way, thank you, and please ignore this.\n\nKind regards,\nAccounts team</p><span class="ai-approve">Ready for you to send</span>'
+    },
+    month: {
+      doc: 'Profit and loss · November 2026\n\nSales                 48,200   (Oct 45,470)\nCost of sales         13,978   (Oct 12,277)\nWages                 15,424\nOther expenses         9,100\nNet profit             9,698\n\nCash in bank          21,300',
+      steps: ['Comparing November with October', 'Working out cost and wage percentages', 'Looking for what changed the most', 'Writing it up in plain English'],
+      result: '<h4>Your month in plain English</h4><p>Sales rose 6% on October to $48,200, and profit was $9,698.\n\nCost of sales climbed to 29% of sales, up from 27%, so supplier prices are worth a review. Wages held steady at 32% of sales.\n\nCash of $21,300 covers a little under one month of wages and overheads.</p><span class="ai-approve">Ready for your monthly review</span>'
+    }
+  };
+  var doc = document.getElementById('ai-doc');
+  var log = document.getElementById('ai-log');
+  var run = document.getElementById('ai-run');
+  if (doc && log && run) {
+    var current = 'bill', busy = false, timers = [], runId = 0;
+    var stop = function () { runId += 1; timers.forEach(clearTimeout); timers = []; busy = false; run.disabled = false; run.textContent = '✦ Run AI'; };
+    var show = function (key) {
+      stop(); current = key; doc.textContent = demos[key].doc;
+      log.innerHTML = '<p class="ai-idle">Press Run AI to see it work.</p>';
+    };
+    document.querySelectorAll('.ai-tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        document.querySelectorAll('.ai-tab').forEach(function (t) { var on = t === tab; t.classList.toggle('active', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+        show(tab.getAttribute('data-demo'));
+      });
+    });
+    run.addEventListener('click', function () {
+      if (busy) return;
+      busy = true; run.disabled = true; log.innerHTML = '';
+      track('ai_demo_run', { demo: current });
+      var d = demos[current], i = 0, me = runId;
+      var next = function () {
+        if (me !== runId) return;
+        if (i < d.steps.length) {
+          var line = document.createElement('p'); line.className = 'ai-line'; log.appendChild(line);
+          typeInto(line, d.steps[i], 14, function () {
+            if (me !== runId) return;
+            timers.push(setTimeout(function () { line.classList.add('done'); i += 1; next(); }, reduce ? 0 : 260));
+          });
+        } else {
+          var r = document.createElement('div'); r.className = 'ai-result'; r.innerHTML = d.result; log.appendChild(r);
+          busy = false; run.disabled = false; run.textContent = '✦ Run again';
+        }
+      };
+      next();
+    });
+    show('bill');
+  }
 })();
