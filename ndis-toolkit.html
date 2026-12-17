@@ -256,6 +256,12 @@ footer{background:var(--navy);padding:32px 60px;}
 @media (prefers-reduced-motion:reduce){.dw-pill{transition:none}}
 @media print{.dw-bar,.dw-pill,.dw-cta{display:none!important}}
 </style>
+<meta property="og:url" content="https://digitwiseconsulting.com.au/ndis-tools">
+<meta property="og:image" content="https://digitwiseconsulting.com.au/og-image.png">
+<meta property="og:site_name" content="Digitwise Consulting">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Free NDIS Tools for Service Providers 2025", "url": "https://digitwiseconsulting.com.au/ndis-tools", "description": "Free NDIS tools for Australian service providers. NDIS Price Guide checker, budget calculator, funding explainer and provider compliance checklist. Updated for NDIS Price Guide 2024-25.", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "provider": {"@id": "https://digitwiseconsulting.com.au/#business"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://digitwiseconsulting.com.au/"}, {"@type": "ListItem", "position": 2, "name": "Free Tools", "item": "https://digitwiseconsulting.com.au/tools"}, {"@type": "ListItem", "position": 3, "name": "Free NDIS Tools for Service Providers 2025", "item": "https://digitwiseconsulting.com.au/ndis-tools"}]}]}</script>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -275,12 +281,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="hero">
   <div class="hero-eyebrow">🏥 Free for NDIS service providers</div>
   <h1>NDIS Provider <em>Toolkit</em></h1>
-  <p class="hero-sub">Four essential tools for Australian NDIS service providers — price guide rates, budget tracking, funding explainer, and compliance checklist. Built for the 2024–25 NDIS Price Guide.</p>
+  <p class="hero-sub">Four essential tools for Australian NDIS service providers — price guide rates, budget tracking, funding explainer, and compliance checklist. Price limits shown are from the 2024–25 NDIS Pricing Arrangements.</p>
+  <p class="hero-sub" style="background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.35);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:13px;"><strong>Check before invoicing:</strong> NDIS price limits are updated each financial year. Confirm current rates in the latest NDIS Pricing Arrangements and Price Limits before you charge participants.</p>
   <div class="hero-stats">
     <div class="hs-item"><div class="hs-num">$42B</div><div class="hs-lbl">NDIS annual spend</div></div>
     <div class="hs-item"><div class="hs-num">660k+</div><div class="hs-lbl">Active participants</div></div>
     <div class="hs-item"><div class="hs-num">37,000+</div><div class="hs-lbl">Registered providers</div></div>
-    <div class="hs-item"><div class="hs-num">2024–25</div><div class="hs-lbl">Price guide updated</div></div>
+    <div class="hs-item"><div class="hs-num">2024–25</div><div class="hs-lbl">Price limits shown</div></div>
   </div>
 </div>
 
@@ -828,7 +835,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
             <div class="result-highlight" style="margin-top:14px;">
               <div><div class="rh-label">Total pay for this shift (minimum)</div><div class="rh-val" id="sc-total">$0.00</div></div>
-              <div style="text-align:right;font-size:12px;opacity:.7;">Super (11.5%): <span id="sc-super">$0.00</span></div>
+              <div style="text-align:right;font-size:12px;opacity:.7;">Super (12%): <span id="sc-super">$0.00</span></div>
             </div>
           </div>
         </div>
@@ -1205,7 +1212,7 @@ function calcSCHADS() {
     effectiveRate = baseRate * penalty.rate * (1 + casualLoad);
     total = effectiveRate * hours + brokenAllow;
   }
-  var superAmt = total * 0.115;
+  var superAmt = total * 0.12;
   document.getElementById('sc-base').textContent = '$' + baseRate.toFixed(2) + '/hr';
   document.getElementById('sc-penalty').textContent = penalty.label;
   document.getElementById('sc-casual-load').textContent = casualLoad > 0 ? '+25% casual loading' : 'None';

@@ -14,7 +14,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta property="og:title" content="Contractor vs Employee Calculator Australia | True Cost Comparison | Digitwise">
   <meta property="og:description" content="Compare contractor vs employee in Australia. See the real difference including tax, super, leave entitlements, insurance and net take-home pay.">
   <meta property="og:url" content="https://digitwiseconsulting.com.au/contractor-calculator">
-  <meta property="og:image" content="https://digitwiseconsulting.com.au/og-image.svg">
+  <meta property="og:image" content="https://digitwiseconsulting.com.au/og-image.png">
   <meta property="og:site_name" content="Digitwise Consulting">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Contractor vs Employee Calculator Australia | True Cost Comparison | Digitwise">
@@ -325,6 +325,8 @@ html, body { overflow-x: hidden !important; max-width: 100vw; }
 @media (prefers-reduced-motion:reduce){.dw-pill{transition:none}}
 @media print{.dw-bar,.dw-pill,.dw-cta{display:none!important}}
 </style>
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Contractor vs Employee Calculator Australia", "url": "https://digitwiseconsulting.com.au/contractor-calculator", "description": "Compare contractor vs employee in Australia. Calculate the true cost difference including tax, super, leave, insurance, and take-home pay. Free tool by Digitwise Consulting.", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "provider": {"@id": "https://digitwiseconsulting.com.au/#business"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://digitwiseconsulting.com.au/"}, {"@type": "ListItem", "position": 2, "name": "Free Tools", "item": "https://digitwiseconsulting.com.au/tools"}, {"@type": "ListItem", "position": 3, "name": "Contractor vs Employee Calculator Australia", "item": "https://digitwiseconsulting.com.au/contractor-calculator"}]}]}</script>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -351,7 +353,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="card-bd">
         <div class="field"><label>Annual salary (A$)</label><div class="input-wrap"><span class="input-pre">$</span><input type="number" id="e-sal" class="has-pre" placeholder="90,000" oninput="compare()"></div></div>
         <div class="field-row">
-          <div class="field"><label>Super rate (%)</label><input type="number" id="e-sg" placeholder="11.5" value="11.5" oninput="compare()"></div>
+          <div class="field"><label>Super rate (%)</label><input type="number" id="e-sg" placeholder="12" value="12" oninput="compare()"></div>
           <div class="field"><label>Annual leave (days)</label><input type="number" id="e-leave" placeholder="20" value="20" oninput="compare()"></div>
         </div>
         <div class="field-row">
@@ -423,19 +425,19 @@ var cmpChart=null;
 function fmt(n){return '$'+Math.round(n).toLocaleString('en-AU');}
 function calcTax(inc){
   var tax=0;
-  if(inc>18200) tax+=(Math.min(inc,45000)-18200)*0.16;
+  if(inc>18200) tax+=(Math.min(inc,45000)-18200)*0.15;
   if(inc>45000) tax+=(Math.min(inc,135000)-45000)*0.30;
   if(inc>135000) tax+=(Math.min(inc,190000)-135000)*0.37;
   if(inc>190000) tax+=(inc-190000)*0.45;
   var lito=inc<=37500?700:inc<=45000?700-(inc-37500)*0.05:inc<=66667?325-(inc-45000)*0.015:0;
-  var med=inc<=27222?0:inc<34027?(inc-27222)*0.1:inc*0.02;
+  var med=inc<=28011?0:inc<35013?(inc-28011)*0.1:inc*0.02;
   return Math.max(0,tax-lito)+med;
 }
 function compare(){
   var eSal=parseFloat(document.getElementById('e-sal').value)||0;
   var cDay=parseFloat(document.getElementById('c-day').value)||0;
   if(!eSal||!cDay){document.getElementById('cmp-placeholder').style.display='block';document.getElementById('cmp-content').style.display='none';return;}
-  var eSG=parseFloat(document.getElementById('e-sg').value)/100||0.115;
+  var eSG=parseFloat(document.getElementById('e-sg').value)/100||0.12;
   var eLeave=parseInt(document.getElementById('e-leave').value)||20;
   var eSick=parseInt(document.getElementById('e-sick').value)||10;
   var ePub=parseInt(document.getElementById('e-pub').value)||10;

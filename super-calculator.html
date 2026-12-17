@@ -14,7 +14,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta property="og:title" content="Superannuation Balance Calculator | How Much Super Will I Have? | Digitwise">
   <meta property="og:description" content="Free Australian superannuation calculator. See your projected retirement balance, how fees affect your super, and what you can do to grow it faster.">
   <meta property="og:url" content="https://digitwiseconsulting.com.au/super-calculator">
-  <meta property="og:image" content="https://digitwiseconsulting.com.au/og-image.svg">
+  <meta property="og:image" content="https://digitwiseconsulting.com.au/og-image.png">
   <meta property="og:site_name" content="Digitwise Consulting">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Superannuation Balance Calculator | How Much Super Will I Have? | Digitwise">
@@ -330,6 +330,8 @@ html, body { overflow-x: hidden !important; max-width: 100vw; }
 @media (prefers-reduced-motion:reduce){.dw-pill{transition:none}}
 @media print{.dw-bar,.dw-pill,.dw-cta{display:none!important}}
 </style>
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Superannuation Balance Calculator", "url": "https://digitwiseconsulting.com.au/super-calculator", "description": "Free Australian superannuation calculator. See how much super you'll have at retirement, how fees and salary affect your balance, and what you can do to grow it faster.", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "provider": {"@id": "https://digitwiseconsulting.com.au/#business"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://digitwiseconsulting.com.au/"}, {"@type": "ListItem", "position": 2, "name": "Free Tools", "item": "https://digitwiseconsulting.com.au/tools"}, {"@type": "ListItem", "position": 3, "name": "Superannuation Balance Calculator", "item": "https://digitwiseconsulting.com.au/super-calculator"}]}]}</script>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -362,7 +364,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="field"><label>Annual salary (A$)</label><div class="input-wrap"><span class="input-pre">$</span><input type="number" id="s-sal" class="has-pre" placeholder="80,000" min="0" oninput="calcSuper()"></div></div>
         <div class="divider"></div>
         <div class="sec-lbl">Contribution settings</div>
-        <div class="field"><label>Employer SG rate — <span id="s-sg-lbl">11.5</span>%</label><div class="slider-wrap"><input type="range" id="s-sg" min="9" max="15" value="11.5" step="0.5" oninput="document.getElementById('s-sg-lbl').textContent=this.value;calcSuper()"><div class="slider-val" id="s-sg-val">11.5%</div></div></div>
+        <div class="field"><label>Employer SG rate — <span id="s-sg-lbl">12</span>%</label><div class="slider-wrap"><input type="range" id="s-sg" min="9" max="15" value="12" step="0.5" oninput="document.getElementById('s-sg-lbl').textContent=this.value;calcSuper()"><div class="slider-val" id="s-sg-val">11.5%</div></div></div>
         <div class="field"><label>Extra voluntary contributions ($/yr)</label><div class="input-wrap"><span class="input-pre">$</span><input type="number" id="s-extra" class="has-pre" placeholder="0" min="0" oninput="calcSuper()"></div></div>
         <div class="divider"></div>
         <div class="sec-lbl">Assumptions</div>
@@ -467,7 +469,7 @@ function calcSuper(){
   var tips=[];
   if(extra<5000) tips.push({t:'Salary sacrifice to super',d:'Pre-tax contributions reduce your income tax now. At your bracket, every $1,000 sacrificed saves ~$300 in tax and grows tax-advantaged inside super.'});
   if(fee>1) tips.push({t:'Review your super fees',d:'You\'re paying '+document.getElementById('s-fees').value+'% in fees. Switching to a low-cost fund (0.1-0.5%) could add '+fmt(balance*((fee-0.3)/100)*years)+' to your final balance.'});
-  if(sg<0.115) tips.push({t:'Check your SG rate',d:'Employers must pay 11.5% for FY2024-25. If your rate is lower, check your pay slips — unpaid super can be recovered through the ATO.'});
+  if(sg<0.12) tips.push({t:'Check your SG rate',d:'Employers must pay 12% super guarantee (and from 1 July 2026, pay it on payday). If your rate is lower, check your pay slips — unpaid super can be recovered through the ATO.'});
   tips.push({t:'First Home Super Saver (FHSS)',d:'If you haven\'t bought a home yet, you can use voluntary super contributions (up to $50k) toward a deposit, with tax benefits on the way in and out.'});
   tips.push({t:'Spouse contributions',d:'If your spouse earns under $40,000, contributing to their super can earn you a tax offset of up to $540/yr.'});
   document.getElementById('super-tips').innerHTML=tips.map(function(t){return '<div class="tip"><div class="tip-title">'+t.t+'</div><div class="tip-desc">'+t.d+'</div></div>';}).join('');

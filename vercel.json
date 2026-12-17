@@ -138,11 +138,16 @@
       "dest": "/melbourne.html"
     },
     {
+      "src": "/resources",
+      "dest": "/resources.html"
+    },
+    {
       "handle": "filesystem"
     },
     {
       "src": "/(.*)",
-      "dest": "/index.html"
+      "status": 404,
+      "dest": "/404.html"
     }
   ],
   "builds": [
@@ -168,6 +173,10 @@
     },
     {
       "src": "*.css",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "*.png",
       "use": "@vercel/static"
     }
   ],
@@ -214,6 +223,15 @@
         {
           "key": "Content-Type",
           "value": "text/css; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.png",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "image/png"
         }
       ]
     }
