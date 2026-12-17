@@ -18,6 +18,10 @@
       "dest": "/contractor-calculator.html"
     },
     {
+      "src": "/cybercab-calculator",
+      "dest": "/cybercab-calculator.html"
+    },
+    {
       "src": "/bonus-calculator",
       "dest": "/bonus-calculator.html"
     },
