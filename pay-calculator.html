@@ -1633,8 +1633,7 @@ function closeMobileNav(){document.getElementById('mnd-drawer').classList.remove
     navyColor: '#1C2B3A',
     calendlyUrl: 'https://calendly.com/hamey-digitwiseconsulting/30min',
     formspreeEndpoint: 'https://formspree.io/f/xwvrnpew',
-    greeting: "Hi! I'm the Digitwise AI assistant 👋\n\nI can answer Australian tax questions, help you understand your deductions, and connect you with our team if you need personalised advice.\n\nWhat can I help you with today?",
-    chatEndpoint: '/api/chat'
+    greeting: "Hi! I'm Digi from Digitwise 👋\n\nTap a topic below for a quick answer, or type your question with your email and Hamey will get back to you, usually within one business day.",
   };
 
   // ── STATE ──
@@ -1778,8 +1777,8 @@ function closeMobileNav(){document.getElementById('mnd-drawer').classList.remove
     <div class="dw-head">
       <div class="dw-head-av">D</div>
       <div class="dw-head-info">
-        <div class="dw-head-name">Digi — Digitwise AI</div>
-        <div class="dw-head-status"><span class="dw-head-dot"></span>Online · Digitwise AI assistant</div>
+        <div class="dw-head-name">Digi — Digitwise</div>
+        <div class="dw-head-status"><span class="dw-head-dot"></span>Quick answers · Replies within 1 business day</div>
       </div>
       <button class="dw-head-close" onclick="dwClose()">×</button>
     </div>
@@ -1791,7 +1790,7 @@ function closeMobileNav(){document.getElementById('mnd-drawer').classList.remove
       <button class="dw-quick-btn" onclick="dwSendQuick('Book a free call')">📞 Book call</button>
     </div>
     <div class="dw-foot">
-      <textarea id="dw-input" rows="1" placeholder="Ask a tax question..." onkeydown="dwKeydown(event)" oninput="dwResize(this)"></textarea>
+      <textarea id="dw-input" rows="1" placeholder="Your question + email..." onkeydown="dwKeydown(event)" oninput="dwResize(this)"></textarea>
       <button id="dw-send" onclick="dwSend()">
         <svg viewBox="0 0 16 16" fill="none"><path d="M14 8L2 2l2.5 6L2 14l12-6z" fill="white"/></svg>
       </button>
@@ -1871,52 +1870,51 @@ function closeMobileNav(){document.getElementById('mnd-drawer').classList.remove
     msgs.scrollTop = msgs.scrollHeight;
   }
 
+  var DW_ANSWERS = [
+    { k: /work(ing)? from home|wfh|home office/i, a: "**Working from home (2025–26 return):** use the fixed rate method at **70c per hour** you worked from home, plus depreciation on equipment like your laptop or desk. Keep a record of every hour worked from home and one bill for each expense.\n\nFrom your 2026–27 return there's also a **$1,000 standard deduction** for work-related expenses. Full guide: [WFH deductions](/blog/work-from-home-deductions)" },
+    { k: /\bbas\b|activity statement|due date/i, a: "**Quarterly BAS due dates (2026–27):**\nQ1 Jul–Sep: 28 October 2026\nQ2 Oct–Dec: 28 February 2027\nQ3 Jan–Mar: 28 April 2027\nQ4 Apr–Jun: 28 July 2027\n\nLodging through a registered tax agent can give you more time. Guide: [How to lodge your BAS](/blog/how-to-lodge-bas)" },
+    { k: /how much tax|my tax|tax rate|take.?home|salary|pay calc/i, a: "**2026–27 resident tax rates:** 0% up to $18,200, 15% to $45,000, 30% to $135,000, 37% to $190,000 and 45% above, plus the 2% Medicare levy.\n\nWork out your exact take-home pay with our free [Pay Calculator](/pay-calculator)." },
+    { k: /super|superannuation/i, a: "Employers must pay **12% super**, and from 1 July 2026 it has to be paid on payday. The concessional contributions cap is **$32,500** for 2026–27. Try our [Super Calculator](/super-calculator)." },
+    { k: /book|call|meeting|talk|price|pricing|cost|quote|help me|services?/i, a: "Happy to help! [Book a free 30-minute call](https://calendly.com/hamey-digitwiseconsulting/30min), or type your question with your email address and Hamey will get back to you, usually within one business day." }
+  ];
+  var DW_EMAIL = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i;
+
   function sendMessage(text) {
     if (!text.trim() || state.typing) return;
     addUserMessage(text);
     document.getElementById('dw-input').value = '';
     document.getElementById('dw-quick').style.display = 'none';
-    state.conversationHistory.push({ role: 'user', content: text });
+    state.conversationHistory.push(text);
     state.typing = true;
     showTyping();
-
-    fetch(WIDGET_CONFIG.chatEndpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages: state.conversationHistory.slice(-20) })
-    })
-    .then(function(r) { return r.json().catch(function(){ return {}; }); })
-    .then(function(data) {
+    setTimeout(function() {
       hideTyping();
       state.typing = false;
-      if (data && data.reply) {
-        state.conversationHistory.push({ role: 'assistant', content: data.reply });
-        addBotMessage(data.reply);
-      } else {
-        state.conversationHistory.pop();
-        var msg = (data && data.error === 'rate_limited')
-          ? "You've sent a lot of messages in a short time. Please try again in a few minutes, or [book a call](" + WIDGET_CONFIG.calendlyUrl + ") and we'll help directly."
-          : "I can't answer right now. Please [book a free call](" + WIDGET_CONFIG.calendlyUrl + "), email hamey@digitwiseconsulting.com.au or call 0494 878 771.";
-        addBotMessage(msg);
+      var email = text.match(DW_EMAIL);
+      if (email && !state.leadCaptured) {
+        state.leadCaptured = true;
+        submitLead({ name: '', email: email[0], summary: state.conversationHistory.join(' | ').slice(0, 1500) });
+        addBotMessage("Thanks! Your message has been sent to Hamey, who'll reply to **" + email[0] + "**, usually within one business day.\n\nWant to talk sooner? [Book a free 30-minute call](" + WIDGET_CONFIG.calendlyUrl + ").");
+        return;
       }
-    })
-    .catch(function() {
-      hideTyping();
-      state.typing = false;
-      state.conversationHistory.pop();
-      addBotMessage("I'm having trouble connecting right now. Please email hamey@digitwiseconsulting.com.au or [book a call](" + WIDGET_CONFIG.calendlyUrl + ") directly.");
-    });
+      for (var i = 0; i < DW_ANSWERS.length; i++) {
+        if (DW_ANSWERS[i].k.test(text)) { addBotMessage(DW_ANSWERS[i].a); return; }
+      }
+      addBotMessage(state.leadCaptured
+        ? "Thanks, I've passed that on too. Hamey will reply by email."
+        : "Good question! For anything specific to your situation, type your **email address** and Hamey will reply personally, or [book a free 30-minute call](" + WIDGET_CONFIG.calendlyUrl + ").");
+    }, 500);
   }
 
   function submitLead(lead) {
     fetch(WIDGET_CONFIG.formspreeEndpoint, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
         name: lead.name,
         email: lead.email,
-        message: '🤖 AI Chat Lead: ' + lead.summary,
-        source: 'Digitwise AI Widget — ' + window.location.pathname
+        message: 'Website chat lead: ' + lead.summary,
+        source: 'Digitwise chat widget — ' + window.location.pathname
       })
     }).catch(function(){});
   }
