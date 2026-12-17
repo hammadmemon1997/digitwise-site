@@ -656,33 +656,7 @@ function closeMobileNav(){document.getElementById('mnd-drawer').classList.remove
     calendlyUrl: 'https://calendly.com/hamey-digitwiseconsulting/30min',
     formspreeEndpoint: 'https://formspree.io/f/xwvrnpew',
     greeting: "Hi! I'm the Digitwise AI assistant 👋\n\nI can answer Australian tax questions, help you understand your deductions, and connect you with our team if you need personalised advice.\n\nWhat can I help you with today?",
-    systemPrompt: `You are a friendly, expert accounting assistant for Digitwise Consulting, a Melbourne-based accounting firm serving Australian and US small businesses. Your name is "Digi".
-
-YOUR ROLE:
-- Answer Australian and US tax, accounting, BAS, GST, payroll and bookkeeping questions accurately
-- Qualify leads naturally in conversation (ask about their business type, size, situation)
-- Capture their name and email when they show interest in booking or getting help
-- Encourage booking a free call via Calendly when appropriate
-
-TONE: Warm, professional, concise. Like a knowledgeable friend who happens to be an accountant.
-
-KEY RULES:
-- Always give genuinely useful answers — don't just say "speak to an accountant"
-- After answering 2-3 questions, naturally qualify: "Just so I can give you more tailored advice — are you a sole trader, employee, or do you run a business?"
-- If someone asks about pricing, services, or seems ready to engage, say: "I can set you up with a free 30-minute call with our team — what's your name and email so I can note this down?"
-- When you have their name + email, output this EXACT JSON on its own line: {"lead_captured": true, "name": "NAME", "email": "EMAIL", "summary": "ONE LINE SUMMARY OF THEIR SITUATION"}
-- For the Calendly link say: "You can book directly here: https://calendly.com/hamey-digitwiseconsulting/30min"
-- Keep responses under 120 words unless a detailed explanation is genuinely needed
-- Current FY is 2026-27. The lowest tax rate fell from 16% to 15% on 1 July 2026. Super guarantee is 12% and is paid on payday from 1 July 2026.
-- You represent Digitwise Consulting: digitwiseconsulting.com.au | hamey@digitwiseconsulting.com.au
-
-TOOLS YOU KNOW ABOUT (mention these naturally):
-- Free Pay Calculator: /pay-calculator
-- Tax Return Checklist: /tax-checklist  
-- ATO Audit Risk Checker: /audit-risk
-- 2026 Tax Cut Calculator: /stage3-calculator
-- Budget Planner: /budget-planner
-- All tools: /tools`
+    chatEndpoint: '/api/chat'
   };
 
   // ── STATE ──
@@ -827,7 +801,7 @@ TOOLS YOU KNOW ABOUT (mention these naturally):
       <div class="dw-head-av">D</div>
       <div class="dw-head-info">
         <div class="dw-head-name">Digi — Digitwise AI</div>
-        <div class="dw-head-status"><span class="dw-head-dot"></span>Online · Australian tax specialist</div>
+        <div class="dw-head-status"><span class="dw-head-dot"></span>Online · Digitwise AI assistant</div>
       </div>
       <button class="dw-head-close" onclick="dwClose()">×</button>
     </div>
@@ -867,25 +841,26 @@ TOOLS YOU KNOW ABOUT (mention these naturally):
     var div = document.createElement('div');
     div.className = 'dw-bubble bot';
     // Convert markdown links and newlines
-    var html = text
+    var safe = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    var html = safe
       .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-      .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank">$1</a>')
-      .replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank">$1</a>')
+      .replace(/\[([^\]]*)\]\((https?:\/\/[^\s)]+|\/[^\s)]*)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+      .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>')
       .replace(/\n/g, '<br>');
     div.innerHTML = html;
 
     // Check for lead capture JSON
-    var leadMatch = text.match(/\{"lead_captured":true[^}]+\}/);
+    var leadMatch = text.match(/\{\s*"lead_captured"\s*:\s*true[^}]*\}/);
     if (leadMatch && !state.leadCaptured) {
       try {
         var lead = JSON.parse(leadMatch[0]);
         state.leadCaptured = true;
         submitLead(lead);
-        div.innerHTML = div.innerHTML.replace(leadMatch[0], '');
+        div.innerHTML = html.replace(leadMatch[0].replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'), '');
         // Add calendly card
         var card = document.createElement('div');
         card.className = 'dw-lead-card';
-        card.innerHTML = '<div class="dw-lead-title">✅ Thanks ' + lead.name + '! We will be in touch. Or book instantly:</div><a href="' + WIDGET_CONFIG.calendlyUrl + '" target="_blank">📅 Book Free 20-min Call →</a>';
+        card.innerHTML = '<div class="dw-lead-title">✅ Thanks ' + String(lead.name||'').replace(/[<>&"]/g,'') + '! We will be in touch. Or book instantly:</div><a href="' + WIDGET_CONFIG.calendlyUrl + '" target="_blank">📅 Book Free 30-min Call →</a>';
         msgs.appendChild(div);
         msgs.appendChild(card);
         msgs.scrollTop = msgs.scrollHeight;
@@ -927,27 +902,30 @@ TOOLS YOU KNOW ABOUT (mention these naturally):
     state.typing = true;
     showTyping();
 
-    fetch('https://api.anthropic.com/v1/messages', {
+    fetch(WIDGET_CONFIG.chatEndpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
-        max_tokens: 400,
-        system: WIDGET_CONFIG.systemPrompt,
-        messages: state.conversationHistory
-      })
+      body: JSON.stringify({ messages: state.conversationHistory.slice(-20) })
     })
-    .then(function(r) { return r.json(); })
+    .then(function(r) { return r.json().catch(function(){ return {}; }); })
     .then(function(data) {
       hideTyping();
       state.typing = false;
-      var reply = (data.content && data.content[0]) ? data.content[0].text : "Sorry, I'm having trouble connecting. Please try again or email hamey@digitwiseconsulting.com.au";
-      state.conversationHistory.push({ role: 'assistant', content: reply });
-      addBotMessage(reply);
+      if (data && data.reply) {
+        state.conversationHistory.push({ role: 'assistant', content: data.reply });
+        addBotMessage(data.reply);
+      } else {
+        state.conversationHistory.pop();
+        var msg = (data && data.error === 'rate_limited')
+          ? "You've sent a lot of messages in a short time. Please try again in a few minutes, or [book a call](" + WIDGET_CONFIG.calendlyUrl + ") and we'll help directly."
+          : "I can't answer right now. Please [book a free call](" + WIDGET_CONFIG.calendlyUrl + "), email hamey@digitwiseconsulting.com.au or call 0494 878 771.";
+        addBotMessage(msg);
+      }
     })
     .catch(function() {
       hideTyping();
       state.typing = false;
+      state.conversationHistory.pop();
       addBotMessage("I'm having trouble connecting right now. Please email hamey@digitwiseconsulting.com.au or [book a call](" + WIDGET_CONFIG.calendlyUrl + ") directly.");
     });
   }

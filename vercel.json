@@ -2,6 +2,10 @@
   "version": 2,
   "routes": [
     {
+      "src": "/api/chat",
+      "dest": "/api/chat.js"
+    },
+    {
       "src": "/pay-calculator",
       "dest": "/pay-calculator.html"
     },
@@ -151,6 +155,10 @@
     }
   ],
   "builds": [
+    {
+      "src": "api/*.js",
+      "use": "@vercel/node"
+    },
     {
       "src": "*.html",
       "use": "@vercel/static"
