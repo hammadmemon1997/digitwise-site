@@ -98,6 +98,14 @@
       "dest": "/currency-calculator.html"
     },
     {
+      "src": "/payday-super-calculator",
+      "dest": "/payday-super-calculator.html"
+    },
+    {
+      "src": "/payday-super",
+      "dest": "/payday-super-calculator.html"
+    },
+    {
       "src": "/bas-reminder",
       "dest": "/bas-reminder.html"
     },
