@@ -150,6 +150,10 @@
       "dest": "/resources.html"
     },
     {
+      "src": "/ndis-claim-checker",
+      "dest": "/ndis-claim-checker.html"
+    },
+    {
       "handle": "filesystem"
     },
     {
