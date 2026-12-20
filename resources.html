@@ -552,8 +552,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       alert('Please enter your name and a valid email address.');
       return;
     }
-    // Send lead to the website form handler (Brevo)
-    fetch('/api/form', {
+    // Send lead to Formspree
+    fetch('https://formspree.io/f/xvkrwkoq', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name, email, resource: currentResource, source: 'resources-page' })

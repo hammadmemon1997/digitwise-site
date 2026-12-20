@@ -2,10 +2,6 @@
   "version": 2,
   "routes": [
     {
-      "src": "/api/form",
-      "dest": "/api/form.js"
-    },
-    {
       "src": "/pay-calculator",
       "dest": "/pay-calculator.html"
     },
@@ -198,10 +194,6 @@
     {
       "src": "downloads/*.pdf",
       "use": "@vercel/static"
-    },
-    {
-      "src": "api/*.js",
-      "use": "@vercel/node"
     }
   ],
   "headers": [

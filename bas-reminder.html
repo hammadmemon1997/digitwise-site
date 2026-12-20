@@ -592,7 +592,7 @@ function submitForm(){
   document.getElementById('btn-text').textContent = 'Setting up reminders...';
 
   // Submit to Formspree
-  fetch('/api/form', {
+  fetch('https://formspree.io/f/xvkrwkoq', {
     method: 'POST',
     headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
     body: JSON.stringify({
@@ -632,7 +632,7 @@ function submitChecklist(){
     window.dataLayer = window.dataLayer || [];
     dataLayer.push({event:'bas_checklist_signup', page_path: location.pathname});
   };
-  fetch('/api/form', {
+  fetch('https://formspree.io/f/xvkrwkoq', {
     method: 'POST',
     headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
     body: JSON.stringify({
