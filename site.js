@@ -91,7 +91,7 @@
     window.dataLayer.push(ev);
   };
 
-  // Formspree forms: the homepage contact form and any form marked js-formspree
+  // Website forms (sent to /api/form → Brevo): the contact form and any form marked js-formspree
   var forms = document.querySelectorAll('#contact-form, form.js-formspree');
   forms.forEach(function (form) {
     form.addEventListener('submit', function (e) {
@@ -103,7 +103,7 @@
       if (!form.checkValidity()) { form.reportValidity(); return; }
       if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
       if (err) err.hidden = true;
-      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+      fetch(form.getAttribute('action'), { method: 'POST', body: JSON.stringify(Object.fromEntries(new FormData(form))), headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' } })
         .then(function (res) {
           if (!res.ok) throw new Error('bad');
           var content = wrap.querySelector('#form-content, .form-content');

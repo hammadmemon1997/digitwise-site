@@ -592,9 +592,9 @@ function submitForm(){
   document.getElementById('btn-text').textContent = 'Setting up reminders...';
 
   // Submit to Formspree
-  fetch('https://formspree.io/f/xwvrnpew', {
+  fetch('/api/form', {
     method: 'POST',
-    headers: {'Content-Type': 'application/json'},
+    headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
     body: JSON.stringify({
       name: name,
       email: email,
@@ -608,15 +608,13 @@ function submitForm(){
     })
   })
   .then(function(r){
-    if(r.ok || r.status === 200 || r.status === 202){
-      showSuccess(name, period, reminders);
-    } else {
-      // Show success anyway — store locally
-      showSuccess(name, period, reminders);
-    }
+    if(!r.ok) throw new Error('bad');
+    showSuccess(name, period, reminders);
   })
   .catch(function(){
-    showSuccess(name, period, reminders);
+    btn.disabled = false;
+    document.getElementById('btn-text').textContent = '📅 Set up my BAS reminders →';
+    alert('Sorry, something went wrong and your reminders were not set up. Please try again, or email hamey@digitwiseconsulting.com.au.');
   });
 }
 
@@ -634,7 +632,7 @@ function submitChecklist(){
     window.dataLayer = window.dataLayer || [];
     dataLayer.push({event:'bas_checklist_signup', page_path: location.pathname});
   };
-  fetch('https://formspree.io/f/xwvrnpew', {
+  fetch('/api/form', {
     method: 'POST',
     headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
     body: JSON.stringify({
@@ -646,7 +644,11 @@ function submitChecklist(){
       message: '📋 BAS-Ready Checklist signup: ' + email + (wantsChecklist ? ' (send checklist + reminders)' : ' (reminders only)'),
       source: 'BAS Reminder Page — checklist section — digitwiseconsulting.com.au/bas-reminder'
     })
-  }).then(done).catch(done);
+  }).then(function(r){ if(!r.ok) throw new Error('bad'); done(); }).catch(function(){
+    btn.disabled = false;
+    document.getElementById('ck-btn-text').textContent = 'Send my free checklist';
+    alert('Sorry, something went wrong. Please try again, or download the checklist directly from digitwiseconsulting.com.au/downloads/digitwise-bas-ready-checklist.pdf');
+  });
 }
 
 function showSuccess(name, period, reminders){

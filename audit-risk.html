@@ -654,7 +654,7 @@ function closeMobileNav(){document.getElementById('mnd-drawer').classList.remove
     accentColor: '#C9A84C',
     navyColor: '#1C2B3A',
     calendlyUrl: 'https://calendly.com/hamey-digitwiseconsulting/30min',
-    formspreeEndpoint: 'https://formspree.io/f/xwvrnpew',
+    formEndpoint: '/api/form',
     greeting: "Hi! I'm Digi from Digitwise 👋\n\nTap a topic below for a quick answer, or type your question with your email and the Digitwise team will get back to you, usually within one business day.",
   };
 
@@ -929,7 +929,7 @@ function closeMobileNav(){document.getElementById('mnd-drawer').classList.remove
   }
 
   function submitLead(lead) {
-    fetch(WIDGET_CONFIG.formspreeEndpoint, {
+    fetch(WIDGET_CONFIG.formEndpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
