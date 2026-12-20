@@ -17,7 +17,7 @@ function brevo(path, opts = {}) {
   return fetch(API + path, {
     ...opts,
     headers: {
-      'api-key': process.env.BREVO_API_KEY,
+      'api-key': (process.env.BREVO_API_KEY || '').trim(),
       'content-type': 'application/json',
       accept: 'application/json',
       ...(opts.headers || {}),
@@ -29,7 +29,7 @@ async function getOrCreateList(name) {
   if (listCache[name]) return listCache[name];
   for (let offset = 0; offset < 500; offset += 50) {
     const r = await brevo(`/contacts/lists?limit=50&offset=${offset}`);
-    if (!r.ok) throw new Error('lists ' + r.status);
+    if (!r.ok) throw new Error('lists ' + r.status + ' ' + (await r.text()).slice(0, 200));
     const j = await r.json();
     const hit = (j.lists || []).find((l) => l.name === name);
     if (hit) return (listCache[name] = hit.id);
@@ -38,7 +38,7 @@ async function getOrCreateList(name) {
   const fr = await brevo('/contacts/folders?limit=1');
   const folderId = ((await fr.json()).folders || [])[0]?.id || 1;
   const cr = await brevo('/contacts/lists', { method: 'POST', body: JSON.stringify({ name, folderId }) });
-  if (!cr.ok) throw new Error('create list ' + cr.status);
+  if (!cr.ok) throw new Error('create list ' + cr.status + ' ' + (await cr.text()).slice(0, 200));
   return (listCache[name] = (await cr.json()).id);
 }
 
