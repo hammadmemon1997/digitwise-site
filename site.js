@@ -91,7 +91,7 @@
     window.dataLayer.push(ev);
   };
 
-  // Website forms (sent to /api/form → Brevo): the contact form and any form marked js-formspree
+  // Website forms (sent to Formspree): the contact form and any form marked js-formspree
   var forms = document.querySelectorAll('#contact-form, form.js-formspree');
   forms.forEach(function (form) {
     form.addEventListener('submit', function (e) {
