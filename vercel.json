@@ -190,6 +190,10 @@
     {
       "src": "*.png",
       "use": "@vercel/static"
+    },
+    {
+      "src": "downloads/*.pdf",
+      "use": "@vercel/static"
     }
   ],
   "headers": [
@@ -244,6 +248,19 @@
         {
           "key": "Content-Type",
           "value": "image/png"
+        }
+      ]
+    },
+    {
+      "source": "/downloads/(.*)\\.pdf",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/pdf"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "inline; filename=\"digitwise-bas-ready-checklist.pdf\""
         }
       ]
     }

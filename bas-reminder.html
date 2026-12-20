@@ -47,7 +47,21 @@ nav{background:rgba(28,43,58,0.97);padding:0 60px;height:70px;display:flex;align
 .page-wrap{max-width:1060px;margin:0 auto;padding:36px 60px 80px;display:grid;grid-template-columns:480px 1fr;gap:28px;align-items:start;}
 
 /* SIGNUP CARD */
-.signup-card{background:var(--card);border:1.5px solid var(--border);border-radius:20px;overflow:hidden;position:sticky;top:90px;}
+.signup-card{background:var(--card);border:1.5px solid var(--border);border-radius:20px;overflow:hidden;}
+.left-col{display:flex;flex-direction:column;gap:20px;}
+.ck-card{background:var(--card);border:1.5px solid var(--gold);border-radius:20px;padding:26px 26px 22px;}
+.ck-eyebrow{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);margin-bottom:8px;}
+.ck-card h2{font-family:'Playfair Display',serif;font-size:24px;color:var(--navy);margin-bottom:6px;line-height:1.2;}
+.ck-sub{font-size:14px;color:var(--muted);margin-bottom:14px;}
+.ck-list{list-style:none;margin:0 0 18px;padding:0;}
+.ck-list li{position:relative;padding-left:24px;font-size:14px;margin-bottom:7px;line-height:1.5;}
+.ck-list li:before{content:'✓';position:absolute;left:0;top:0;color:var(--gold);font-weight:700;}
+.ck-opt{display:flex;gap:9px;align-items:flex-start;font-size:13px;margin:4px 0 14px;cursor:pointer;line-height:1.45;}
+.ck-opt input{width:17px;height:17px;margin-top:1px;accent-color:#C9A84C;flex-shrink:0;}
+.ck-small{font-size:11px;color:var(--muted);text-align:center;margin-top:8px;line-height:1.5;}
+.ck-done{display:none;text-align:center;}
+.ck-done p{font-size:15px;margin-bottom:14px;}
+.ck-dl{display:inline-block;padding:11px 18px;background:var(--navy);color:#fff;border-radius:10px;text-decoration:none;font-weight:700;font-size:13px;}
 .sc-hd{padding:22px 26px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,var(--navy),#243447);}
 .sc-hd-badge{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--gold);margin-bottom:8px;}
 .sc-hd h2{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#fff;margin-bottom:4px;}
@@ -347,7 +361,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div class="page-wrap">
   <!-- SIGNUP CARD -->
-  <div>
+  <div class="left-col">
     <div class="signup-card">
       <div class="sc-hd">
         <div class="sc-hd-badge">📅 Free BAS Reminder</div>
@@ -387,6 +401,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div><div class="rem-lbl">Day before</div><div class="rem-sub">Last chance</div></div>
           </div>
         </div>
+        <label class="ck-opt"><input type="checkbox" id="f-checklist" checked> Email me the free BAS-Ready Checklist as well</label>
         <div class="divider"></div>
         <button class="submit-btn" id="submit-btn" onclick="submitForm()">
           <span id="btn-text">📅 Set up my BAS reminders →</span>
@@ -402,6 +417,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div id="success-dates-list"></div>
         </div>
         <a href="https://calendly.com/hamey-digitwiseconsulting/30min" target="_blank" class="success-cta">📞 Want your BAS done for you? Book a free call →</a>
+      </div>
+    </div>
+
+    <!-- BAS-READY CHECKLIST (lead magnet) -->
+    <div class="ck-card" id="bas-checklist">
+      <div id="ck-form">
+        <div class="ck-eyebrow">Free download</div>
+        <h2>The BAS-Ready Checklist</h2>
+        <p class="ck-sub">Get your books BAS-ready in four short passes — 14 days, 7 days, 2 days, due day. No last-minute scramble.</p>
+        <ul class="ck-list">
+          <li>Exactly what to gather, check and prepare before every BAS deadline</li>
+          <li>Covers bank feeds, GST coding, payroll/STP, payday super and cash set-aside</li>
+          <li>Includes the 10-minute weekly habit that makes BAS a review, not a rescue</li>
+          <li>Printable 2-page PDF — tick items off as you go</li>
+        </ul>
+        <div class="field"><label for="ck-email">Email address</label><input type="email" id="ck-email" placeholder="you@yourbusiness.com.au" autocomplete="email"></div>
+        <label class="ck-opt"><input type="checkbox" id="ck-optin" checked> Email me the free BAS-Ready Checklist as well</label>
+        <button class="submit-btn" id="ck-btn" onclick="submitChecklist()"><span id="ck-btn-text">Send my free checklist</span></button>
+        <p class="privacy-note">Free. No spam, ever — only your checklist and BAS deadline reminders. Unsubscribe any time with one click. Your data is never sold or shared.</p>
+        <p class="ck-small">General information only, not tax advice for your circumstances. Always confirm your due date on your BAS notice.</p>
+      </div>
+      <div class="ck-done" id="ck-done" role="status">
+        <div class="success-icon">✅</div>
+        <p>You're in. Your BAS-Ready Checklist is on its way to your inbox, and your BAS reminders are set — 2 weeks and 3 days before each deadline.</p>
+        <a class="ck-dl" href="/downloads/digitwise-bas-ready-checklist.pdf" target="_blank" rel="noopener" data-dw="checklist-download">Download the checklist now (PDF)</a>
       </div>
     </div>
   </div>
@@ -453,7 +493,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <div class="cta-strip">
-      <div><strong>Rather have us handle the whole thing?</strong><span>Digitwise prepares and lodges BAS for Australian businesses. Fixed price, on time, every quarter.</span></div>
+      <div><strong>Rather have us handle the whole thing?</strong><span>Digitwise prepares and organises your books so BAS is ready on time, every quarter — lodged by our registered tax agent partner. Fixed price, no last-minute scramble.</span></div>
       <a href="https://calendly.com/hamey-digitwiseconsulting/30min" target="_blank">Book Free Call →</a>
     </div>
 
@@ -470,7 +510,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="https://calendly.com/hamey-digitwiseconsulting/30min" class="dw-btn dw-btn-gold" data-dw="band">Book a free AI check</a>
       <a href="/ai#ai-savings" class="dw-btn dw-btn-line" data-dw="band-calc">Work out your AI savings</a>
     </div>
-    <span class="dw-cta-small">Or call Hamey on <a href="tel:+61494878771">0494 878 771</a></span>
+    <span class="dw-cta-small">Or call Digitwise Consulting on <a href="tel:+61494878771">0494 878 771</a></span>
   </div>
 </section>
 <!-- dw-cta:end -->
@@ -561,6 +601,8 @@ function submitForm(){
       business: biz || 'Not provided',
       reporting_period: period,
       reminder_times: reminders.join(', '),
+      checklist_requested: document.getElementById('f-checklist').checked ? 'yes' : 'no',
+      tags: document.getElementById('f-checklist').checked ? 'bas-reminder, bas-checklist' : 'bas-reminder',
       message: '📅 BAS Reminder signup: ' + name + ' (' + email + ') — ' + period + ' lodger. Reminders: ' + reminders.join(', '),
       source: 'BAS Reminder Page — digitwiseconsulting.com.au/bas-reminder'
     })
@@ -576,6 +618,35 @@ function submitForm(){
   .catch(function(){
     showSuccess(name, period, reminders);
   });
+}
+
+// ── BAS-READY CHECKLIST SUBMIT ──
+function submitChecklist(){
+  var email = document.getElementById('ck-email').value.trim();
+  if(!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ alert('Please enter a valid email address.'); return; }
+  var wantsChecklist = document.getElementById('ck-optin').checked;
+  var btn = document.getElementById('ck-btn');
+  btn.disabled = true;
+  document.getElementById('ck-btn-text').textContent = 'Sending...';
+  var done = function(){
+    document.getElementById('ck-form').style.display = 'none';
+    document.getElementById('ck-done').style.display = 'block';
+    window.dataLayer = window.dataLayer || [];
+    dataLayer.push({event:'bas_checklist_signup', page_path: location.pathname});
+  };
+  fetch('https://formspree.io/f/xwvrnpew', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+    body: JSON.stringify({
+      email: email,
+      checklist_requested: wantsChecklist ? 'yes' : 'no',
+      tags: wantsChecklist ? 'bas-checklist, bas-reminder' : 'bas-reminder',
+      reminder_times: '2 weeks before, 3 days before',
+      _subject: 'BAS-Ready Checklist signup: ' + email,
+      message: '📋 BAS-Ready Checklist signup: ' + email + (wantsChecklist ? ' (send checklist + reminders)' : ' (reminders only)'),
+      source: 'BAS Reminder Page — checklist section — digitwiseconsulting.com.au/bas-reminder'
+    })
+  }).then(done).catch(done);
 }
 
 function showSuccess(name, period, reminders){

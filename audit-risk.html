@@ -377,7 +377,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="https://calendly.com/hamey-digitwiseconsulting/30min" class="dw-btn dw-btn-gold" data-dw="band">Book a free AI check</a>
       <a href="/ai#ai-savings" class="dw-btn dw-btn-line" data-dw="band-calc">Work out your AI savings</a>
     </div>
-    <span class="dw-cta-small">Or call Hamey on <a href="tel:+61494878771">0494 878 771</a></span>
+    <span class="dw-cta-small">Or call Digitwise Consulting on <a href="tel:+61494878771">0494 878 771</a></span>
   </div>
 </section>
 <!-- dw-cta:end -->
@@ -655,7 +655,7 @@ function closeMobileNav(){document.getElementById('mnd-drawer').classList.remove
     navyColor: '#1C2B3A',
     calendlyUrl: 'https://calendly.com/hamey-digitwiseconsulting/30min',
     formspreeEndpoint: 'https://formspree.io/f/xwvrnpew',
-    greeting: "Hi! I'm Digi from Digitwise 👋\n\nTap a topic below for a quick answer, or type your question with your email and Hamey will get back to you, usually within one business day.",
+    greeting: "Hi! I'm Digi from Digitwise 👋\n\nTap a topic below for a quick answer, or type your question with your email and the Digitwise team will get back to you, usually within one business day.",
   };
 
   // ── STATE ──
@@ -916,15 +916,15 @@ function closeMobileNav(){document.getElementById('mnd-drawer').classList.remove
       if (email && !state.leadCaptured) {
         state.leadCaptured = true;
         submitLead({ name: '', email: email[0], summary: state.conversationHistory.join(' | ').slice(0, 1500) });
-        addBotMessage("Thanks! Your message has been sent to Hamey, who'll reply to **" + email[0] + "**, usually within one business day.\n\nWant to talk sooner? [Book a free 30-minute call](" + WIDGET_CONFIG.calendlyUrl + ").");
+        addBotMessage("Thanks! Your message has been sent to the Digitwise team, who'll reply to **" + email[0] + "**, usually within one business day.\n\nWant to talk sooner? [Book a free 30-minute call](" + WIDGET_CONFIG.calendlyUrl + ").");
         return;
       }
       for (var i = 0; i < DW_ANSWERS.length; i++) {
         if (DW_ANSWERS[i].k.test(text)) { addBotMessage(DW_ANSWERS[i].a); return; }
       }
       addBotMessage(state.leadCaptured
-        ? "Thanks, I've passed that on too. Hamey will reply by email."
-        : "Good question! For anything specific to your situation, type your **email address** and Hamey will reply personally, or [book a free 30-minute call](" + WIDGET_CONFIG.calendlyUrl + ").");
+        ? "Thanks, I've passed that on too. The Digitwise team will reply by email."
+        : "Good question! For anything specific to your situation, type your **email address** and the Digitwise team will reply personally, or [book a free 30-minute call](" + WIDGET_CONFIG.calendlyUrl + ").");
     }, 500);
   }
 
