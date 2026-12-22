@@ -654,7 +654,7 @@ function closeMobileNav(){document.getElementById('mnd-drawer').classList.remove
     navyColor: '#1C2B3A',
     calendlyUrl: 'https://calendly.com/hamey-digitwiseconsulting/30min',
     formEndpoint: 'https://formspree.io/f/xvkrwkoq',
-    greeting: "Hi! I'm Digi from Digitwise 👋\n\nTap a topic below for a quick answer, or type your question with your email and the Digitwise team will get back to you, usually within one business day.",
+    greeting: "Hi! I'm Digi from Digitwise 👋\n\nTap a topic below for a quick answer, or type your question with your email and the Digitwise team will get back to you, within 48 hours.",
   };
 
   // ── STATE ──
@@ -896,7 +896,7 @@ function closeMobileNav(){document.getElementById('mnd-drawer').classList.remove
     { k: /\bbas\b|activity statement|due date/i, a: "**Quarterly BAS due dates (2026–27):**\nQ1 Jul–Sep: 28 October 2026\nQ2 Oct–Dec: 28 February 2027\nQ3 Jan–Mar: 28 April 2027\nQ4 Apr–Jun: 28 July 2027\n\nLodging through a registered tax agent can give you more time. Guide: [How to lodge your BAS](/blog/how-to-lodge-bas)" },
     { k: /how much tax|my tax|tax rate|take.?home|salary|pay calc/i, a: "**2026–27 resident tax rates:** 0% up to $18,200, 15% to $45,000, 30% to $135,000, 37% to $190,000 and 45% above, plus the 2% Medicare levy.\n\nWork out your exact take-home pay with our free [Pay Calculator](/pay-calculator)." },
     { k: /super|superannuation/i, a: "Employers must pay **12% super**, and from 1 July 2026 it has to be paid on payday. The concessional contributions cap is **$32,500** for 2026–27. Try our [Super Calculator](/super-calculator)." },
-    { k: /book|call|meeting|talk|price|pricing|cost|quote|help me|services?/i, a: "Happy to help! [Book a free 30-minute call](https://calendly.com/hamey-digitwiseconsulting/30min), or type your question with your email address and Hamey will get back to you, usually within one business day." }
+    { k: /book|call|meeting|talk|price|pricing|cost|quote|help me|services?/i, a: "Happy to help! [Book a free 30-minute call](https://calendly.com/hamey-digitwiseconsulting/30min), or type your question with your email address and Hamey will get back to you, within 48 hours." }
   ];
   var DW_EMAIL = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i;
 
@@ -915,7 +915,7 @@ function closeMobileNav(){document.getElementById('mnd-drawer').classList.remove
       if (email && !state.leadCaptured) {
         state.leadCaptured = true;
         submitLead({ name: '', email: email[0], summary: state.conversationHistory.join(' | ').slice(0, 1500) });
-        addBotMessage("Thanks! Your message has been sent to the Digitwise team, who'll reply to **" + email[0] + "**, usually within one business day.\n\nWant to talk sooner? [Book a free 30-minute call](" + WIDGET_CONFIG.calendlyUrl + ").");
+        addBotMessage("Thanks! Your message has been sent to the Digitwise team, who'll reply to **" + email[0] + "**, within 48 hours.\n\nWant to talk sooner? [Book a free 30-minute call](" + WIDGET_CONFIG.calendlyUrl + ").");
         return;
       }
       for (var i = 0; i < DW_ANSWERS.length; i++) {
