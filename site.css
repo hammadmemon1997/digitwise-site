@@ -461,3 +461,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   .cards > .reveal { transition-delay: 0s !important; }
   .scroll-progress { display: none; }
 }
+
+/* Keep the header on one line on small laptops and tablets */
+.nav-links a, .nav-phone, .nav-actions .btn { white-space: nowrap; }
+@media (min-width: 1021px) and (max-width: 1140px) {
+  .nav-phone { display: none; }
+  .nav-links { gap: 20px; }
+}
