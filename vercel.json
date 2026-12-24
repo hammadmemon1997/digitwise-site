@@ -2,11 +2,324 @@
   "version": 2,
   "routes": [
     {
-      "src": "/pay-calculator",
-      "dest": "/pay-calculator.html"
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": {
+            "eq": "www.digitwiseconsulting.com"
+          }
+        }
+      ],
+      "status": 301,
+      "headers": {
+        "Location": "https://www.digitwiseconsulting.com.au/$1"
+      }
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": {
+            "eq": "digitwise-site-orcin.vercel.app"
+          }
+        }
+      ],
+      "status": 301,
+      "headers": {
+        "Location": "https://www.digitwiseconsulting.com.au/$1"
+      }
+    },
+    {
+      "src": "/pay-calculator\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/pay-calculator"
+      }
+    },
+    {
+      "src": "/super-calculator\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/super-calculator"
+      }
+    },
+    {
+      "src": "/contractor-calculator\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/contractor-calculator"
+      }
+    },
+    {
+      "src": "/cybercab-calculator\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/cybercab-calculator"
+      }
+    },
+    {
+      "src": "/bonus-calculator\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/bonus-calculator"
+      }
+    },
+    {
+      "src": "/negative-gearing\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/negative-gearing"
+      }
+    },
+    {
+      "src": "/invoice-generator\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/invoice-generator"
+      }
+    },
+    {
+      "src": "/tax-checklist\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/tax-checklist"
+      }
+    },
+    {
+      "src": "/stage3-calculator\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/stage3-calculator"
+      }
+    },
+    {
+      "src": "/audit-risk\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/audit-risk"
+      }
+    },
+    {
+      "src": "/budget-planner\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/budget-planner"
+      }
+    },
+    {
+      "src": "/tools\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/tools"
+      }
+    },
+    {
+      "src": "/blog-wfh-deductions\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/blog/work-from-home-deductions"
+      }
+    },
+    {
+      "src": "/blog-bas-guide\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/blog/how-to-lodge-bas"
+      }
+    },
+    {
+      "src": "/blog-stage3-tax-cuts\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/blog/australia-2026-tax-cuts"
+      }
+    },
+    {
+      "src": "/blog-negative-gearing\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/blog/negative-gearing-australia-explained"
+      }
+    },
+    {
+      "src": "/about\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/about"
+      }
+    },
+    {
+      "src": "/services\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/services"
+      }
+    },
+    {
+      "src": "/pricing\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/pricing"
+      }
+    },
+    {
+      "src": "/blog\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/blog"
+      }
+    },
+    {
+      "src": "/contact\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/contact"
+      }
+    },
+    {
+      "src": "/thank-you\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/thank-you"
+      }
+    },
+    {
+      "src": "/currency-calculator\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/currency-calculator"
+      }
+    },
+    {
+      "src": "/payday-super-calculator\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/payday-super-calculator"
+      }
+    },
+    {
+      "src": "/bas-reminder\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/bas-reminder"
+      }
+    },
+    {
+      "src": "/ndis-toolkit\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/ndis-tools"
+      }
+    },
+    {
+      "src": "/ndis-incident-report\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/ndis-incident-report"
+      }
+    },
+    {
+      "src": "/ndis-service-agreement\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/ndis-service-agreement"
+      }
+    },
+    {
+      "src": "/finance-automation\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/finance-automation"
+      }
+    },
+    {
+      "src": "/privacy\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/privacy"
+      }
+    },
+    {
+      "src": "/ai\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/ai"
+      }
+    },
+    {
+      "src": "/restaurants\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/restaurants"
+      }
+    },
+    {
+      "src": "/wyndham\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/wyndham"
+      }
+    },
+    {
+      "src": "/melbourne\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/melbourne"
+      }
+    },
+    {
+      "src": "/resources\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/resources"
+      }
+    },
+    {
+      "src": "/ndis-claim-checker\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/ndis-claim-checker"
+      }
+    },
+    {
+      "src": "/paycalc\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/pay-calculator"
+      }
+    },
+    {
+      "src": "/index\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/"
+      }
     },
     {
       "src": "/paycalc",
+      "status": 301,
+      "headers": {
+        "Location": "/pay-calculator"
+      }
+    },
+    {
+      "src": "/payday-super",
+      "status": 301,
+      "headers": {
+        "Location": "/payday-super-calculator"
+      }
+    },
+    {
+      "src": "/([a-z0-9-]+(?:/[a-z0-9-]+)*)/",
+      "status": 301,
+      "headers": {
+        "Location": "/$1"
+      }
+    },
+    {
+      "src": "/pay-calculator",
       "dest": "/pay-calculator.html"
     },
     {
@@ -99,10 +412,6 @@
     },
     {
       "src": "/payday-super-calculator",
-      "dest": "/payday-super-calculator.html"
-    },
-    {
-      "src": "/payday-super",
       "dest": "/payday-super-calculator.html"
     },
     {
