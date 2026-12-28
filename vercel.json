@@ -2,6 +2,21 @@
   "version": 2,
   "routes": [
     {
+      "src": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": {
+            "eq": "www.digitwiseconsulting.com"
+          }
+        }
+      ],
+      "status": 302,
+      "headers": {
+        "Location": "https://www.digitwiseconsulting.com.au/us"
+      }
+    },
+    {
       "src": "/(.*)",
       "has": [
         {
@@ -270,6 +285,13 @@
       }
     },
     {
+      "src": "/us\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/us"
+      }
+    },
+    {
       "src": "/resources\\.html",
       "status": 301,
       "headers": {
@@ -453,6 +475,10 @@
     {
       "src": "/melbourne",
       "dest": "/melbourne.html"
+    },
+    {
+      "src": "/us",
+      "dest": "/us.html"
     },
     {
       "src": "/resources",
