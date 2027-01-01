@@ -10,14 +10,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NDIS Claim Checker for Small Providers | Early Access | Digitwise</title>
-<meta name="description" content="Check NDIS claims against the 2026-27 price limits and catch bulk upload errors before you lodge. Join the early access list for small registered providers.">
+<title>Free NDIS Claim Checker for Bulk Upload Files | Digitwise</title>
+<meta name="description" content="Free checker for NDIS bulk payment files. Flags prices above the 2026-27 NDIS price limits and format errors before you lodge. Your file never leaves your device.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.digitwiseconsulting.com.au/ndis-claim-checker">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://www.digitwiseconsulting.com.au/ndis-claim-checker">
-<meta property="og:title" content="NDIS Claim Checker for Small Providers | Early Access | Digitwise">
-<meta property="og:description" content="Check NDIS claims against the 2026-27 price limits and catch bulk upload errors before you lodge. Join the early access list for small registered providers.">
+<meta property="og:title" content="Free NDIS Claim Checker for Bulk Upload Files | Digitwise">
+<meta property="og:description" content="Free checker for NDIS bulk payment files. Flags prices above the 2026-27 NDIS price limits and format errors before you lodge. Your file never leaves your device.">
 <meta property="og:image" content="https://www.digitwiseconsulting.com.au/og-image.png?v=3">
 <meta name="theme-color" content="#0F1E2E">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
@@ -53,7 +53,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 @media print{.dw-bar,.dw-pill,.dw-cta{display:none!important}}
 </style>
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "NDIS Claim Checker early access", "url": "https://www.digitwiseconsulting.com.au/ndis-claim-checker", "description": "Check NDIS claims against the 2026-27 price limits and catch bulk upload errors before you lodge. Join the early access list for small registered providers.", "publisher": {"@id": "https://www.digitwiseconsulting.com.au/#business"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.digitwiseconsulting.com.au/"}, {"@type": "ListItem", "position": 2, "name": "NDIS Claim Checker", "item": "https://www.digitwiseconsulting.com.au/ndis-claim-checker"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "NDIS Claim Checker", "url": "https://www.digitwiseconsulting.com.au/ndis-claim-checker", "description": "Free checker for NDIS bulk payment files. Flags prices above the 2026-27 NDIS price limits and format errors before you lodge. Your file never leaves your device.", "publisher": {"@id": "https://www.digitwiseconsulting.com.au/#business"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.digitwiseconsulting.com.au/"}, {"@type": "ListItem", "position": 2, "name": "NDIS Claim Checker", "item": "https://www.digitwiseconsulting.com.au/ndis-claim-checker"}]}]}</script>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -105,42 +105,108 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .ncc-small{font-size:.82rem;color:var(--muted)}
 .section-dark .ncc-small{color:#C9D3E0}
 .section-dark .ncc-small a{color:var(--gold)}
+.ncc-tool{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:28px;align-items:start}
+@media (max-width:900px){.ncc-tool{grid-template-columns:1fr}}
+.ncc-controls,.ncc-results{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.ncc-controls label.ncc-opt{display:flex;gap:8px;align-items:center;margin:4px 0;font-size:.95rem}
+.ncc-label{display:block;font-size:.85rem;font-weight:600;color:var(--ink);margin:6px 0}
+.ncc-select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;margin-bottom:16px;background:#fff}
+.ncc-drop{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;background:var(--cream);transition:border-color .2s}
+.ncc-drop.ncc-over{border-color:var(--gold)}
+.ncc-drop p{margin:0 0 6px}
+.ncc-file-btn{cursor:pointer}
+.ncc-links{margin-top:12px}
+.ncc-link{background:none;border:0;padding:0;color:var(--gold-deep);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline}
+.ncc-empty{color:var(--muted);text-align:center;padding:40px 0}
+.ncc-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+@media (max-width:560px){.ncc-sum{grid-template-columns:repeat(2,1fr)}}
+.ncc-sum div{background:var(--cream);border-radius:12px;padding:12px;text-align:center}
+.ncc-sum b{display:block;font-family:var(--serif);font-size:1.5rem;color:var(--ink)}
+.ncc-sum span{font-size:.8rem;color:var(--muted)}
+.ncc-sum .ncc-bad b{color:#B42318}
+.ncc-sum .ncc-warn b{color:#B54708}
+.ncc-headline{font-weight:600;margin:0 0 14px}
+.ncc-filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.ncc-filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.ncc-filters button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ncc-table-wrap{overflow-x:auto;max-height:560px;overflow-y:auto;border:1px solid var(--line);border-radius:12px}
+.ncc-table{width:100%;border-collapse:collapse;font-size:.88rem}
+.ncc-table th,.ncc-table td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ncc-table th{background:var(--cream);position:sticky;top:0;font-weight:600}
+.ncc-lvl{display:inline-block;border-radius:999px;padding:2px 8px;font-size:.75rem;font-weight:600;white-space:nowrap}
+.ncc-lvl-error{background:#FEE4E2;color:#B42318}
+.ncc-lvl-warning{background:#FEF0C7;color:#B54708}
+.ncc-lvl-info{background:#E0F2FE;color:#175CD3}
+.ncc-fix{color:var(--muted);display:block;margin-top:3px}
+.ncc-fileissues{margin:0 0 14px;padding:0;list-style:none}
+.ncc-fileissues li{margin:6px 0}
+.ncc-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 </style>
 <section class="page-hero">
   <div class="wrap">
     <p class="crumbs"><a href="/">Home</a> › <a href="/ndis-tools">NDIS tools</a> › Claim Checker</p>
-    <p class="eyebrow light">Early access · NDIS Claim Checker</p>
+    <p class="eyebrow light">Free tool · NDIS Claim Checker</p>
     <h1>Catch NDIS claim errors <em>before you upload.</em></h1>
-    <p>A simple checker for small registered providers. It checks each claim against the current NDIS price limits and looks over your bulk upload file for common mistakes, so fewer claims come back and you get paid sooner.</p>
-    <div class="hero-actions"><a href="#join" class="btn btn-gold">Join the early access list</a></div>
+    <p>A simple checker for small providers. It checks each claim against the NDIS price limits and looks over your bulk upload file for common mistakes, so fewer claims come back and you get paid sooner.</p>
+    <div class="hero-actions"><a href="#check" class="btn btn-gold">Check a file now</a></div>
   </div>
 </section>
 <section class="section section-cream">
   <div class="wrap">
-    <div class="section-head center"><p class="eyebrow">What it will do</p><h2>Built for sole traders and <em>small teams.</em></h2><p>We're talking to providers before we build, so your answers shape what it does.</p></div>
+    <div class="section-head center"><p class="eyebrow">What it does</p><h2>Built for sole traders and <em>small teams.</em></h2><p>Tell us what you'd like it to do next, and your answers shape what we build.</p></div>
     <div class="ncc-points">
-      <div class="card"><div class="card-icon">01</div><h3>Check prices</h3><p>Flags any line priced above the 2026-27 NDIS price limit for that support item and location.</p></div>
+      <div class="card"><div class="card-icon">01</div><h3>Check prices</h3><p>Flags any line priced above the 2026-27 NDIS price limit for that support item, your registration status and location.</p></div>
       <div class="card"><div class="card-icon">02</div><h3>Check the file</h3><p>Finds missing fields, wrong item numbers, bad dates and other format errors in your bulk payment file.</p></div>
-      <div class="card"><div class="card-icon">03</div><h3>Build the upload</h3><p>Turns your week's invoices into a ready-to-upload bulk payment file, if you don't have one already.</p></div>
+      <div class="card"><div class="card-icon">03</div><h3>Build the upload <span class="ncc-small">(coming next)</span></h3><p>Turns your week's invoices into a ready-to-upload bulk payment file, if you don't have one already.</p></div>
       <div class="card"><div class="card-icon">04</div><h3>Keep data private</h3><p>Checks run in your browser. Participant details aren't sent to us.</p></div>
     </div>
-    <p class="ncc-small" style="text-align:center;margin-top:20px">For providers who don't need full practice software. The planned price is low, and early members get it cheaper.</p>
+    <p class="ncc-small" style="text-align:center;margin-top:20px">For providers who don't need full practice software.</p>
   </div>
+</section>
+<section class="section" id="check">
+<div class="wrap">
+<div class="section-head center"><p class="eyebrow">Free checker</p><h2>Check your bulk upload file <em>before you lodge.</em></h2><p>Choose your file and we'll list every line that the portal is likely to reject, with what to fix. Your file stays on your device and is never uploaded.</p></div>
+<div class="ncc-tool">
+<div class="ncc-controls">
+<fieldset class="ncc-fieldset">
+<legend>Are you a registered NDIS provider?</legend>
+<label class="ncc-opt"><input type="radio" name="ncc-reg" value="yes" checked> Yes, registered</label>
+<label class="ncc-opt"><input type="radio" name="ncc-reg" value="no"> No, unregistered</label>
+</fieldset>
+<label class="ncc-label" for="ncc-loc">Where were the supports delivered?</label>
+<select id="ncc-loc" class="ncc-select">
+<option value="national" selected>Most of Australia (MMM 1 to 5)</option>
+<option value="remote">Remote (MMM 6)</option>
+<option value="veryremote">Very remote (MMM 7)</option>
+</select>
+<div class="ncc-drop" id="ncc-drop">
+<p><strong>Drop your bulk upload CSV here</strong></p>
+<p class="ncc-small">or</p>
+<label class="btn btn-gold btn-sm ncc-file-btn">Choose a file<input type="file" id="ncc-file" accept=".csv,text/csv" hidden></label>
+</div>
+<p class="ncc-small ncc-links"><button type="button" class="ncc-link" id="ncc-sample">Try it with a sample file</button> · <button type="button" class="ncc-link" id="ncc-template">Download a blank template</button></p>
+<p class="ncc-small">Prices are checked against the <a href="https://www.ndis.gov.au/providers/pricing-and-payments/pricing/pricing-arrangements" rel="noopener" target="_blank">NDIS Pricing Schedule 2026-27</a> (version 1.2, from 1 January 2027). We can't see your service bookings or plan budgets, so the portal may still reject a claim for those reasons.</p>
+</div>
+<div class="ncc-results" id="ncc-results" aria-live="polite">
+<div class="ncc-empty"><p>Your results will show here.</p></div>
+</div>
+</div>
+</div>
 </section>
 <section class="section section-dark" id="join">
   <div class="wrap contact-grid">
     <div>
-      <p class="eyebrow light">Early access</p>
-      <h2>Join the <em>early access list.</em></h2>
-      <p class="lead light">Tell us a little about how you claim today. It takes about a minute. We'll email you when the first version is ready to try.</p>
+      <p class="eyebrow light">Updates</p>
+      <h2>Get updates and <em>shape what's next.</em></h2>
+      <p class="lead light">Tell us a little about how you claim today. It takes about a minute. We'll email you when new features are ready, like building the upload file for you.</p>
       <p class="lead light">Tick the box if you're happy to have a 15-minute chat about your claiming headaches.</p>
-      <p class="ncc-small">Built by Digitwise Consulting in Melbourne. Not affiliated with the NDIA or the NDIS Quality and Safeguards Commission. The Claim Checker isn't available yet.</p>
+      <p class="ncc-small">Built by Digitwise Consulting in Melbourne. Not affiliated with the NDIA or the NDIS Quality and Safeguards Commission. The checker helps catch common errors. It isn't advice, and the NDIA decides what it pays.</p>
     </div>
     <div class="form-card">
       <div class="form-content">
-        <h3>Get early access</h3>
+        <h3>Get updates</h3>
         <form class="js-formspree" action="https://formspree.io/f/xvkrwkoq" method="POST" data-event="ndis_waitlist_submit">
-          <input type="hidden" name="_subject" value="NDIS Claim Checker: early access sign-up">
+          <input type="hidden" name="_subject" value="NDIS Claim Checker: updates sign-up">
           <input type="hidden" name="source" value="ndis-claim-checker">
           <div class="form-row">
             <label>Your name<input type="text" name="name" autocomplete="name" required></label>
@@ -191,12 +257,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <label class="ncc-opt"><input type="checkbox" name="chat_ok" value="yes"> I'm happy to have a 15-minute chat</label>
           <p class="ncc-small">We use these details only to contact you about the Claim Checker. Please don't include participant names or NDIS numbers. See our <a href="/privacy">privacy policy</a>.</p>
           <p class="form-error" hidden>Something went wrong. Please try again, or email hamey@digitwiseconsulting.com.au.</p>
-          <button type="submit" class="btn btn-gold btn-block">Join the list</button>
+          <button type="submit" class="btn btn-gold btn-block">Send</button>
         </form>
       </div>
       <div class="form-success" hidden>
-        <h3>You're on the list</h3>
-        <p>Thanks. We'll be in touch when there's something to try. If you ticked the chat box, we'll email you to find a time.</p>
+        <h3>Thanks, we've got it</h3>
+        <p>Thanks. We'll be in touch when there's something new to try. If you ticked the chat box, we'll email you to find a time.</p>
       </div>
     </div>
   </div>
@@ -254,6 +320,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </footer>
 
 <script src="/site.js" defer></script>
+<script src="/ndis-price-limits-2026-27.js?v=1" defer></script>
+<script src="/ndis-claim-checker-core.js?v=1" defer></script>
+<script src="/ndis-claim-checker-ui.js?v=1" defer></script>
 <script defer src="/speed-insights-bundle.js"></script>
 <!-- dw-bar:start -->
 <div class="dw-bar" role="region" aria-label="Book a free AI check">
